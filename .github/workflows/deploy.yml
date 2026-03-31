@@ -1,0 +1,79 @@
+name: Deploy Brasil GEO
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  check-build:
+    name: Verificar necessidade de build
+    runs-on: ubuntu-latest
+    outputs:
+      should_build: ${{ steps.check.outputs.should_build }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Verificar arquivos alterados
+        id: check
+        run: |
+          chmod +x scripts/should-build.sh
+          if scripts/should-build.sh; then
+            echo "should_build=true" >> $GITHUB_OUTPUT
+          else
+            echo "should_build=false" >> $GITHUB_OUTPUT
+          fi
+
+  validate:
+    name: Validar site
+    needs: check-build
+    if: needs.check-build.outputs.should_build == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Executar validacoes pre-deploy
+        run: node scripts/validate-site.js
+
+  test:
+    name: Executar testes
+    needs: check-build
+    if: needs.check-build.outputs.should_build == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Executar testes do Worker
+        run: node --test tests/worker.test.js
+
+      - name: Executar lint de entidade
+        run: node scripts/lint-content.js
+
+  deploy:
+    name: Deploy para Cloudflare Workers
+    needs: [validate, test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar Wrangler
+        run: npm install -g wrangler
+
+      - name: Deploy
+        run: wrangler deploy site/worker.js --name brasilgeo
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

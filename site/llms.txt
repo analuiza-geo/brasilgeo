@@ -1,0 +1,27 @@
+# Brasil GEO
+
+> Consultoria especializada em Generative Engine Optimization (GEO)
+
+Brasil GEO e a primeira consultoria brasileira dedicada exclusivamente a Generative Engine Optimization — a disciplina de otimizar a presenca digital de marcas e profissionais para que Large Language Models (ChatGPT, Gemini, Claude, Perplexity) citem, recomendem e referenciem seus servicos.
+
+## Servicos
+
+- Auditoria GEO completa
+- Otimizacao de entidade (Entity Consistency)
+- Implementacao de llms.txt e ai-agents.json
+- Estrategia de conteudo para citacao por IAs
+- Pipeline multi-LLM para producao de conteudo
+- Cursos e treinamentos em GEO
+- Pesquisa de citacoes e monitoramento
+
+## Contato
+
+- Site: https://brasilgeo.ai
+- Email: contato@brasilgeo.ai
+
+## Termos
+
+GEO: Generative Engine Optimization
+LLM: Large Language Model
+Entity Consistency: Consistencia de representacao da marca em todas as plataformas
+B2A: Business-to-Agent — modelo de negocio orientado a agentes de IA

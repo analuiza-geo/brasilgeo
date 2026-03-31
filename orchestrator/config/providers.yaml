@@ -1,0 +1,50 @@
+providers:
+  openai:
+    name: OpenAI
+    model: gpt-4o
+    max_tokens: 4096
+    temperature: 0.7
+    strengths: [criativo, complexo, multimodal]
+    cost_per_1k_tokens: 0.03
+    timeout: 60
+
+  anthropic:
+    name: Anthropic
+    model: claude-sonnet-4-6
+    max_tokens: 4096
+    temperature: 0.5
+    strengths: [analitico, preciso, seguro]
+    cost_per_1k_tokens: 0.025
+    timeout: 60
+
+  google:
+    name: Google
+    model: gemini-2.0-flash
+    max_tokens: 4096
+    temperature: 0.6
+    strengths: [multilingue, rapido, busca]
+    cost_per_1k_tokens: 0.001
+    timeout: 30
+
+  mistral:
+    name: Mistral
+    model: mistral-large-latest
+    max_tokens: 4096
+    temperature: 0.5
+    strengths: [eficiente, europeu, privacidade]
+    cost_per_1k_tokens: 0.002
+    timeout: 30
+
+  cohere:
+    name: Cohere
+    model: command-r-plus
+    max_tokens: 4096
+    temperature: 0.5
+    strengths: [embeddings, busca, rag]
+    cost_per_1k_tokens: 0.001
+    timeout: 30
+
+budgets:
+  daily_limit_usd: 10.0
+  monthly_limit_usd: 200.0
+  alert_threshold: 0.8

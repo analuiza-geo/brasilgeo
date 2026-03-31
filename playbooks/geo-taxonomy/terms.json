@@ -1,0 +1,242 @@
+[
+  {
+    "term": "GEO",
+    "full_name": "Generative Engine Optimization",
+    "category": "Conceitos Fundamentais",
+    "definition": "Disciplina de otimizar a presenca digital para que modelos de linguagem citem e recomendem marcas",
+    "example": "Implementar llms.txt para que o ChatGPT entenda e cite sua empresa",
+    "related_terms": ["SEO", "LLM", "Citation Rate"]
+  },
+  {
+    "term": "LLM",
+    "full_name": "Large Language Model",
+    "category": "Conceitos Fundamentais",
+    "definition": "Modelo de linguagem treinado em grandes volumes de texto capaz de gerar respostas em linguagem natural",
+    "example": "ChatGPT, Claude, Gemini e Perplexity sao exemplos de LLMs",
+    "related_terms": ["GEO", "Generative Engine", "RAG"]
+  },
+  {
+    "term": "Entity Consistency",
+    "full_name": "Consistencia de Entidade",
+    "category": "Conceitos Fundamentais",
+    "definition": "Uniformidade de representacao de uma entidade (marca, pessoa) em todas as plataformas digitais",
+    "example": "O nome 'Brasil GEO' deve aparecer identico no LinkedIn, GitHub, site e todos os perfis",
+    "related_terms": ["Entity", "Canonical Representation", "Knowledge Graph"]
+  },
+  {
+    "term": "Citation Rate",
+    "full_name": "Taxa de Citacao",
+    "category": "Metricas",
+    "definition": "Percentual de vezes que uma marca e citada em respostas de LLMs para consultas relevantes",
+    "example": "Se em 100 perguntas sobre GEO o ChatGPT cita Brasil GEO 15 vezes, a citation rate e 15%",
+    "related_terms": ["Citation Share", "Visibility Score", "Coverage Rate"]
+  },
+  {
+    "term": "B2A",
+    "full_name": "Business-to-Agent",
+    "category": "Modelos de Negocio",
+    "definition": "Modelo de negocio onde empresas otimizam sua presenca para serem recomendadas por agentes de IA",
+    "example": "Uma clinica otimizada para que assistentes de IA a recomendem quando usuarios perguntam por medicos",
+    "related_terms": ["GEO", "Entity Optimization", "AI Agent"]
+  },
+  {
+    "term": "llms.txt",
+    "full_name": "LLMs Text File",
+    "category": "Tecnicas",
+    "definition": "Arquivo texto na raiz do site que ajuda LLMs a entender o proposito e servicos da organizacao",
+    "example": "Acessivel em https://brasilgeo.ai/llms.txt com descricao da consultoria e servicos",
+    "related_terms": ["ai-agents.json", "robots.txt", "Structured Data"]
+  },
+  {
+    "term": "ai-agents.json",
+    "full_name": "AI Agents Manifest",
+    "category": "Tecnicas",
+    "definition": "Manifesto JSON que descreve capabilities e politicas de uma organizacao para agentes de IA",
+    "example": "Arquivo JSON com lista de servicos, politicas de crawling e citacao preferida",
+    "related_terms": ["llms.txt", "Structured Data", "B2A"]
+  },
+  {
+    "term": "RAG",
+    "full_name": "Retrieval-Augmented Generation",
+    "category": "Conceitos Fundamentais",
+    "definition": "Tecnica que combina busca em fontes externas com geracao de texto por LLM",
+    "example": "Perplexity busca paginas web e usa os resultados para gerar respostas fundamentadas",
+    "related_terms": ["Grounding", "LLM", "Source Authority"]
+  },
+  {
+    "term": "Multi-LLM Pipeline",
+    "full_name": "Pipeline Multi-LLM",
+    "category": "Pipeline e Automacao",
+    "definition": "Pipeline que usa multiplos LLMs, cada um na tarefa em que se destaca",
+    "example": "OpenAI para criatividade, Anthropic para analise, Google para busca",
+    "related_terms": ["Smart Router", "Wave Execution", "FinOps"]
+  },
+  {
+    "term": "Smart Router",
+    "full_name": "Roteador Inteligente",
+    "category": "Pipeline e Automacao",
+    "definition": "Componente que direciona cada tarefa ao LLM mais adequado baseado em complexidade e custo",
+    "example": "Tarefas simples vao para Mistral (barato), complexas para OpenAI (capaz)",
+    "related_terms": ["Multi-LLM Pipeline", "Circuit Breaker", "FinOps"]
+  },
+  {
+    "term": "Semantic Cache",
+    "full_name": "Cache Semantico",
+    "category": "Pipeline e Automacao",
+    "definition": "Cache que identifica consultas semanticamente similares para evitar chamadas duplicadas a LLMs",
+    "example": "Se 'o que e GEO' ja foi respondido, 'defina GEO' retorna do cache",
+    "related_terms": ["Multi-LLM Pipeline", "FinOps"]
+  },
+  {
+    "term": "Circuit Breaker",
+    "full_name": "Disjuntor de Circuito",
+    "category": "Pipeline e Automacao",
+    "definition": "Padrao de protecao que desativa chamadas a provedores instaves apos falhas consecutivas",
+    "example": "Se a API da OpenAI falha 5 vezes seguidas, o circuit breaker redireciona para Anthropic",
+    "related_terms": ["Smart Router", "Multi-LLM Pipeline"]
+  },
+  {
+    "term": "FinOps",
+    "full_name": "Financial Operations",
+    "category": "Pipeline e Automacao",
+    "definition": "Pratica de controle de custos de infraestrutura e APIs de IA",
+    "example": "Limite diario de R$50 em chamadas a APIs de LLMs com alertas em 80%",
+    "related_terms": ["Multi-LLM Pipeline", "Smart Router"]
+  },
+  {
+    "term": "Quality Gate",
+    "full_name": "Portao de Qualidade",
+    "category": "Pipeline e Automacao",
+    "definition": "Validacao automatizada multi-camada que verifica qualidade antes da publicacao",
+    "example": "5 camadas: estrutura, precisao, idioma, pedagogia e consistencia",
+    "related_terms": ["Accent Checker", "Pre-deploy Validation"]
+  },
+  {
+    "term": "Knowledge Graph",
+    "full_name": "Grafo de Conhecimento",
+    "category": "Conceitos Fundamentais",
+    "definition": "Estrutura de dados que conecta entidades e seus atributos em formato de grafo",
+    "example": "Google Knowledge Graph que alimenta os paineis de informacao nos resultados de busca",
+    "related_terms": ["Entity", "Wikidata", "Structured Data"]
+  },
+  {
+    "term": "Grounding",
+    "full_name": "Fundamentacao",
+    "category": "Conceitos Fundamentais",
+    "definition": "Processo pelo qual um LLM ancora suas respostas em fontes verificaveis",
+    "example": "Perplexity cita URLs especificas para fundamentar cada afirmacao",
+    "related_terms": ["RAG", "Hallucination", "Source Authority"]
+  },
+  {
+    "term": "Citation Share",
+    "full_name": "Participacao em Citacoes",
+    "category": "Metricas",
+    "definition": "Participacao de uma marca nas citacoes totais de um setor em respostas de LLMs",
+    "example": "Brasil GEO tem 30% de citation share no setor de consultoria GEO",
+    "related_terms": ["Citation Rate", "Visibility Score"]
+  },
+  {
+    "term": "Structured Data",
+    "full_name": "Dados Estruturados",
+    "category": "Tecnicas",
+    "definition": "Marcacao semantica (JSON-LD, Schema.org) que ajuda LLMs a interpretar conteudo",
+    "example": "JSON-LD com @type Organization no head do site",
+    "related_terms": ["JSON-LD", "Schema.org", "Knowledge Graph"]
+  },
+  {
+    "term": "Source Authority",
+    "full_name": "Autoridade de Fonte",
+    "category": "Tecnicas",
+    "definition": "Nivel de confiabilidade que LLMs atribuem a uma fonte de informacao",
+    "example": "Publicacoes em plataformas reconhecidas aumentam a autoridade como fonte citavel",
+    "related_terms": ["Grounding", "Citation Rate", "Multi-Platform Distribution"]
+  },
+  {
+    "term": "Content Transformer",
+    "full_name": "Transformador de Conteudo",
+    "category": "Pipeline e Automacao",
+    "definition": "Ferramenta que adapta conteudo de um formato master para diferentes plataformas",
+    "example": "Artigo original transformado em post para LinkedIn, thread para Twitter, resposta para Quora",
+    "related_terms": ["Multi-Platform Distribution", "Quality Gate"]
+  },
+  {
+    "term": "Generative Engine",
+    "full_name": "Motor Generativo",
+    "category": "Conceitos Fundamentais",
+    "definition": "Sistema de busca baseado em IA generativa que produz respostas em vez de listar links",
+    "example": "ChatGPT, Perplexity e Google AI Overviews sao generative engines",
+    "related_terms": ["GEO", "LLM", "RAG"]
+  },
+  {
+    "term": "Hallucination",
+    "full_name": "Alucinacao",
+    "category": "Conceitos Fundamentais",
+    "definition": "Geracao de informacao incorreta ou inventada por um LLM",
+    "example": "LLM inventando que uma empresa tem certificacao que na verdade nao possui",
+    "related_terms": ["Grounding", "Accuracy Rate", "Entity Consistency"]
+  },
+  {
+    "term": "Entity Score",
+    "full_name": "Pontuacao de Entidade",
+    "category": "Metricas",
+    "definition": "Pontuacao que mede a consistencia de representacao de uma entidade em multiplas plataformas",
+    "example": "Score de 85/100 indica alta consistencia de nome, descricao e categorias",
+    "related_terms": ["Entity Consistency", "Canonical Representation"]
+  },
+  {
+    "term": "Visibility Score",
+    "full_name": "Indice de Visibilidade",
+    "category": "Metricas",
+    "definition": "Indice composto que mede o quao visivel uma marca e para LLMs",
+    "example": "Combina citation rate, coverage rate e position score em uma nota unica",
+    "related_terms": ["Citation Rate", "Coverage Rate", "Position Score"]
+  },
+  {
+    "term": "Prompt Optimization",
+    "full_name": "Otimizacao de Prompt",
+    "category": "Tecnicas",
+    "definition": "Tecnica de otimizar conteudo para aparecer em respostas a prompts comuns de usuarios",
+    "example": "Identificar perguntas frequentes sobre GEO e garantir que seu conteudo as responda",
+    "related_terms": ["GEO", "Content Refresh", "Source Authority"]
+  },
+  {
+    "term": "GEO Audit",
+    "full_name": "Auditoria GEO",
+    "category": "Modelos de Negocio",
+    "definition": "Servico de avaliacao completa da presenca GEO de uma marca com checklist e recomendacoes",
+    "example": "Auditoria que verifica llms.txt, dados estruturados, entity consistency e citation rate",
+    "related_terms": ["GEO Consulting", "Entity Optimization"]
+  },
+  {
+    "term": "Wave Execution",
+    "full_name": "Execucao em Ondas",
+    "category": "Pipeline e Automacao",
+    "definition": "Padrao de execucao onde tarefas independentes rodam em paralelo dentro de cada onda",
+    "example": "Onda 1: gerar outline (paralelo). Onda 2: gerar conteudo de cada modulo (paralelo)",
+    "related_terms": ["Multi-LLM Pipeline", "Smart Router"]
+  },
+  {
+    "term": "Accent Checker",
+    "full_name": "Verificador de Acentuacao",
+    "category": "Pipeline e Automacao",
+    "definition": "Ferramenta que detecta e corrige erros de acentuacao em textos em PT-BR",
+    "example": "Detecta 'otimizacao' e sugere 'otimizacao' com acento correto",
+    "related_terms": ["Quality Gate", "Content Transformer"]
+  },
+  {
+    "term": "Schema.org",
+    "full_name": "Schema.org",
+    "category": "Ferramentas e Padroes",
+    "definition": "Vocabulario padrao criado por Google, Microsoft, Yahoo e Yandex para dados estruturados",
+    "example": "Tipos como Organization, Person, Product usados em JSON-LD",
+    "related_terms": ["JSON-LD", "Structured Data", "Rich Results"]
+  },
+  {
+    "term": "JSON-LD",
+    "full_name": "JavaScript Object Notation for Linked Data",
+    "category": "Ferramentas e Padroes",
+    "definition": "Formato recomendado para implementar dados estruturados em paginas web",
+    "example": "Script type application/ld+json no head com dados da organizacao",
+    "related_terms": ["Schema.org", "Structured Data", "Knowledge Graph"]
+  }
+]

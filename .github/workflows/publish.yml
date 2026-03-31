@@ -1,0 +1,86 @@
+name: Publicacao Multi-Plataforma
+
+on:
+  workflow_dispatch:
+    inputs:
+      article_path:
+        description: 'Caminho do artigo master (ex: content/artigos-master/meu-artigo.md)'
+        required: true
+        type: string
+      platforms:
+        description: 'Plataformas (separadas por virgula: devto,hashnode,linkedin)'
+        required: true
+        type: string
+        default: 'devto'
+
+jobs:
+  transform-and-publish:
+    name: Transformar e publicar
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Verificar artigo existe
+        run: |
+          if [ ! -f "${{ inputs.article_path }}" ]; then
+            echo "Erro: artigo nao encontrado em ${{ inputs.article_path }}"
+            exit 1
+          fi
+          echo "Artigo encontrado: ${{ inputs.article_path }}"
+
+      - name: Transformar conteudo
+        run: |
+          IFS=',' read -ra PLATFORMS <<< "${{ inputs.platforms }}"
+          mkdir -p /tmp/transformed
+
+          for platform in "${PLATFORMS[@]}"; do
+            platform=$(echo "$platform" | xargs)
+            echo "Transformando para: $platform"
+            python scripts/content-transformer.py \
+              "${{ inputs.article_path }}" \
+              --format "$platform" \
+              --output "/tmp/transformed/${platform}.md"
+          done
+
+          echo "Transformacoes concluidas:"
+          ls -la /tmp/transformed/
+
+      - name: Publicar no DEV.to
+        if: contains(inputs.platforms, 'devto')
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+        run: |
+          echo "Publicacao no DEV.to sera implementada com API key configurada"
+          echo "Conteudo transformado disponivel em /tmp/transformed/devto.md"
+
+      - name: Publicar no Hashnode
+        if: contains(inputs.platforms, 'hashnode')
+        env:
+          HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
+        run: |
+          echo "Publicacao no Hashnode sera implementada com token configurado"
+          echo "Conteudo transformado disponivel em /tmp/transformed/hashnode.md"
+
+      - name: Publicar no LinkedIn
+        if: contains(inputs.platforms, 'linkedin')
+        env:
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+        run: |
+          echo "Publicacao no LinkedIn sera implementada com token configurado"
+          echo "Conteudo transformado disponivel em /tmp/transformed/linkedin.md"
+
+      - name: Resumo
+        run: |
+          echo "=== Publicacao Multi-Plataforma ==="
+          echo "Artigo: ${{ inputs.article_path }}"
+          echo "Plataformas: ${{ inputs.platforms }}"
+          echo "Status: Conteudo transformado com sucesso"

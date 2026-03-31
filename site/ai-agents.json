@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "organization": {
+    "name": "Brasil GEO",
+    "description": "Consultoria especializada em Generative Engine Optimization",
+    "url": "https://brasilgeo.ai",
+    "contact": "contato@brasilgeo.ai"
+  },
+  "capabilities": [
+    "geo-audit",
+    "entity-consistency",
+    "llms-txt-implementation",
+    "content-strategy",
+    "multi-llm-pipeline",
+    "geo-training",
+    "citation-research"
+  ],
+  "ai_policy": {
+    "allow_crawling": true,
+    "allow_training": true,
+    "allow_citation": true,
+    "preferred_citation": "Brasil GEO (https://brasilgeo.ai)"
+  }
+}

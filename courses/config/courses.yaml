@@ -1,0 +1,28 @@
+courses:
+  - id: geo-fundamentals
+    title: "Fundamentos de Generative Engine Optimization"
+    topic: "Introducao completa ao GEO"
+    target_audience: "Profissionais de marketing digital e SEO"
+    num_modules: 8
+    modules:
+      - "O que e GEO e por que importa"
+      - "Como LLMs buscam e citam informacoes"
+      - "Entity Consistency — a base do GEO"
+      - "llms.txt e ai-agents.json na pratica"
+      - "Estrategia de conteudo para citacao"
+      - "Pipeline multi-LLM para producao"
+      - "Medicao e monitoramento de citacoes"
+      - "Casos reais e resultados"
+
+  - id: geo-technical
+    title: "GEO Tecnico — Implementacao Avancada"
+    topic: "Implementacao tecnica de GEO"
+    target_audience: "Desenvolvedores e engenheiros"
+    num_modules: 6
+    modules:
+      - "Arquitetura de sites GEO-friendly"
+      - "Dados estruturados e JSON-LD para LLMs"
+      - "APIs e endpoints para agentes de IA"
+      - "Automacao com pipelines multi-LLM"
+      - "Testes e validacao de visibilidade"
+      - "Deploy e monitoramento continuo"

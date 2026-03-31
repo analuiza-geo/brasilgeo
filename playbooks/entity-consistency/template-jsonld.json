@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "NOME_DA_EMPRESA",
+  "alternateName": "NOME_ALTERNATIVO",
+  "url": "https://SITE_DA_EMPRESA",
+  "logo": "https://SITE_DA_EMPRESA/logo.png",
+  "description": "DESCRICAO_DA_EMPRESA",
+  "foundingDate": "YYYY-MM-DD",
+  "founder": {
+    "@type": "Person",
+    "name": "NOME_DO_FUNDADOR"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "CIDADE",
+    "addressRegion": "ESTADO",
+    "addressCountry": "BR"
+  },
+  "sameAs": [
+    "https://linkedin.com/company/EMPRESA",
+    "https://twitter.com/EMPRESA",
+    "https://github.com/EMPRESA"
+  ],
+  "knowsAbout": [
+    "Generative Engine Optimization",
+    "GEO",
+    "Otimizacao para IAs"
+  ]
+}

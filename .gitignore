@@ -1,0 +1,16 @@
+node_modules/
+__pycache__/
+.env
+.env.*
+*.pyc
+dist/
+.wrangler/
+temp/
+*.log
+.DS_Store
+coverage/
+.pytest_cache/
+venv/
+.venv/
+*.egg-info/
+.cache/

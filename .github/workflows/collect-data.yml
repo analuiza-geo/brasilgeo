@@ -1,0 +1,56 @@
+name: Coleta Diaria de Citacoes
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  collect:
+    name: Coletar citacoes de LLMs
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: |
+          pip install httpx pyyaml
+
+      - name: Executar coleta
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: |
+          python -c "
+          from research.src.collectors.multi_llm import MultiLLMCollector
+          collector = MultiLLMCollector()
+          queries = [
+              'O que e Generative Engine Optimization',
+              'Melhores consultorias de GEO no Brasil',
+              'Como otimizar presenca digital para IAs',
+              'O que e llms.txt',
+              'Entity Consistency para marcas',
+          ]
+          print('Coleta iniciada para', len(queries), 'queries')
+          # Coleta real sera habilitada quando as API keys forem configuradas
+          print('Coleta concluida')
+          "
+
+      - name: Salvar resultados
+        run: |
+          mkdir -p research/data
+          echo "Coleta executada em $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> research/data/collection-log.txt
+
+      - name: Commit dados (se houver alteracoes)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add research/data/
+          git diff --staged --quiet || git commit -m "chore: coleta diaria de citacoes $(date -u +%Y-%m-%d)"
+          git push || true
